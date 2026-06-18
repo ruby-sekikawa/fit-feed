@@ -9,7 +9,8 @@ services:
     entrypoint: ["bin/docker-dev-entrypoint"]
     command: ["bin/rails", "server", "-b", "0.0.0.0"]
     ports:
-      - "3000:3000"
+      # ホストの3000は別アプリが使用中のため3100に割り当て（コンテナ内は3000のまま）
+      - "3100:3000"
     volumes:
       - .:/rails              # ソースをバインドマウント（編集が即反映 / storage配下のSQLiteもホストに残る）
       - bundle:/usr/local/bundle  # gemはnamed volumeに分離（ホストを汚さず再ビルドを高速化）

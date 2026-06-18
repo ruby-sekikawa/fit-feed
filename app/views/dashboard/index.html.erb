@@ -1,0 +1,40 @@
+<% content_for :title, "今日のネタ候補" %>
+
+<section class="dashboard">
+  <header class="dashboard__header">
+    <h1>今日のネタ候補</h1>
+    <p class="dashboard__date"><%= l(@today, format: :long) %></p>
+  </header>
+
+  <section class="panel">
+    <h2 class="panel__title">
+      もうすぐ来る季節ネタ
+      <span class="panel__count"><%= @upcoming_events.size %> 件</span>
+    </h2>
+
+    <% if @upcoming_events.any? %>
+      <ul class="cards">
+        <% @upcoming_events.each do |event| %>
+          <% days = event.days_until(from: @today) %>
+          <li class="card">
+            <div class="card__lead">
+              <% if days.zero? %>
+                <span class="badge badge--today">今日</span>
+              <% else %>
+                <span class="badge">あと <%= days %> 日</span>
+              <% end %>
+              <span class="card__date"><%= "#{event.month}月#{event.day}日" %></span>
+              <% if event.recurring? %><span class="tag">毎年</span><% end %>
+            </div>
+            <h3 class="card__name"><%= event.name %></h3>
+            <% if event.recommended_tone.present? %>
+              <p class="card__tone">💡 <%= event.recommended_tone %></p>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="empty">今のところ、リードタイム圏内の季節ネタはありません。</p>
+    <% end %>
+  </section>
+</section>
