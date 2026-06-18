@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+
+# 起動時の定型処理:
+#  1) 古いサーバーpidを掃除（コンテナ再起動時の "A server is already running" 回避）
+#  2) gemが未インストールならbundle install
+#  3) DBを準備（未作成なら作成・マイグレーション・シード）
+rm -f /rails/tmp/pids/server.pid
+
+if ! bundle check >/dev/null 2>&1; then
+  echo "==> bundle install"
+  bundle install
+fi
+
+echo "==> db:prepare"
+bundle exec rails db:prepare
+
+exec "$@"

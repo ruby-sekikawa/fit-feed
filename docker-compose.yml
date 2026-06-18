@@ -1,0 +1,23 @@
+# 開発環境（コンテナ内開発）
+# DBはSQLite（ファイルベース）なので別DBコンテナは不要。
+# Solid Queue は SOLID_QUEUE_IN_PUMA=true で Puma 内で動かし、ワーカーコンテナも不要にする。
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    entrypoint: ["bin/docker-dev-entrypoint"]
+    command: ["bin/rails", "server", "-b", "0.0.0.0"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails              # ソースをバインドマウント（編集が即反映 / storage配下のSQLiteもホストに残る）
+      - bundle:/usr/local/bundle  # gemはnamed volumeに分離（ホストを汚さず再ビルドを高速化）
+    environment:
+      RAILS_ENV: development
+      SOLID_QUEUE_IN_PUMA: "true"
+    stdin_open: true
+    tty: true
+
+volumes:
+  bundle:

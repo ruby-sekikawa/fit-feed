@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+log/*
+!log/.keep
+tmp/*
+!tmp/.keep
+tmp/pids/*
+!tmp/pids/.keep
+storage/*
+!storage/.keep
+.env*
+README.md
+docs

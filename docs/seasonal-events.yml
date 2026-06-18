@@ -1,0 +1,49 @@
+# 季節・イベントカレンダー シードデータ案
+# 担当者と一緒に「要る/要らない」を編集する前提のたたき台。
+# day はおおよそでよい。lead_time_days は何日前に通知するか。
+
+- name: 新年の目標設定・抱負
+  month: 1
+  day: 1
+  lead_time_days: 14
+  recommended_tone: 前向き・応援。今年こそ運動を始めたい層に寄り添う
+  recurring: true
+
+- name: バレンタイン（ボディメイク需要）
+  month: 2
+  day: 14
+  lead_time_days: 14
+  recommended_tone: 軽め・楽しい。イベント前の見た目づくり訴求
+
+- name: 新生活シーズン（入会需要の山）
+  month: 4
+  day: 1
+  lead_time_days: 21
+  recommended_tone: 新しいことを始める後押し。体験入会の導線
+  recurring: true
+
+- name: GW明けの運動再開
+  month: 5
+  day: 7
+  lead_time_days: 7
+  recommended_tone: ゆるく再スタートを促す。リバウンド対策
+
+- name: 夏前のダイエット需要（最大の山場）
+  month: 6
+  day: 1
+  lead_time_days: 30
+  recommended_tone: 本気の集客期。短期集中・成果訴求
+  recurring: true
+
+- name: 健康診断シーズン
+  month: 9
+  day: 15
+  lead_time_days: 14
+  recommended_tone: 数値・健康の切り口。健康経営とも絡めやすい
+
+- name: 年末の運動不足・暴飲暴食対策
+  month: 12
+  day: 1
+  lead_time_days: 14
+  recommended_tone: 罪悪感をやわらげる・無理のない提案
+  recurring: true
