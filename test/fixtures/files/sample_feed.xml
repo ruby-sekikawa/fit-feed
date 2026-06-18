@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>テスト用フィットネスニュース</title>
+    <link>https://example.com</link>
+    <description>テスト用フィード</description>
+    <item>
+      <title>夏に向けた筋トレ特集</title>
+      <link>https://example.com/news/1?utm_source=rss</link>
+      <description>夏前に間に合うトレーニングメニューを紹介。</description>
+      <pubDate>Tue, 17 Jun 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>新しいプロテインの選び方</title>
+      <link>https://example.com/news/2</link>
+      <description>目的別のプロテイン解説。</description>
+      <pubDate>Wed, 18 Jun 2026 08:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>
