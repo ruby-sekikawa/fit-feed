@@ -20,6 +20,9 @@ gem "jbuilder"
 # Parse RSS / Atom feeds for news collection [https://github.com/feedjira/feedjira]
 gem "feedjira"
 
+# Anthropic Claude API SDK for AI draft generation [https://github.com/anthropics/anthropic-sdk-ruby]
+gem "anthropic"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

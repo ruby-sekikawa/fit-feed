@@ -16,4 +16,12 @@ class Topic < ApplicationRecord
       topic.tags = tags
     end
   end
+
+  # 由来レコード（あれば）。ドラフト生成の文脈づけに使う。
+  def source_record
+    case source_type
+    when "news" then NewsItem.find_by(id: source_id)
+    when "seasonal" then SeasonalEvent.find_by(id: source_id)
+    end
+  end
 end
