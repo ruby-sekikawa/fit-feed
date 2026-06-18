@@ -23,6 +23,16 @@
   </head>
 
   <body>
+    <nav class="nav">
+      <div class="nav__inner">
+        <%= link_to "今日のネタ候補", root_path, class: "nav__brand" %>
+        <%= link_to "ネタストック", topics_path, class: "nav__link" %>
+      </div>
+    </nav>
+
+    <% if notice %><p class="flash flash--notice"><%= notice %></p><% end %>
+    <% if alert %><p class="flash flash--alert"><%= alert %></p><% end %>
+
     <%= yield %>
   </body>
 </html>

@@ -1,0 +1,27 @@
+<% content_for :title, "ネタストック" %>
+
+<section class="dashboard">
+  <header class="dashboard__header">
+    <h1>ネタストック</h1>
+    <p class="dashboard__date"><%= @topics.size %> 件</p>
+  </header>
+
+  <section class="panel">
+    <% if @topics.any? %>
+      <ul class="cards">
+        <% @topics.each do |topic| %>
+          <li class="card">
+            <div class="card__lead">
+              <span class="badge"><%= topic_status_label(topic) %></span>
+              <span class="tag"><%= topic.source_type %></span>
+              <span class="card__date">下書き <%= topic.drafts.size %> 件</span>
+            </div>
+            <h3 class="card__name"><%= link_to topic.title, topic, class: "card__link" %></h3>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="empty">まだネタがありません。ダッシュボードの「ネタにする」から追加できます。</p>
+    <% end %>
+  </section>
+</section>

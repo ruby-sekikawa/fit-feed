@@ -1,0 +1,65 @@
+<% content_for :title, @topic.title %>
+
+<section class="dashboard">
+  <header class="dashboard__header">
+    <p class="dashboard__date">
+      <span class="badge"><%= topic_status_label(@topic) %></span>
+      <span class="tag"><%= @topic.source_type %></span>
+    </p>
+    <h1><%= @topic.title %></h1>
+    <% if (record = @topic.source_record).is_a?(NewsItem) && record.url.present? %>
+      <p class="dashboard__date"><%= link_to "元記事を開く ↗", record.url, target: "_blank", rel: "noopener", class: "card__link" %></p>
+    <% end %>
+  </header>
+
+  <section class="panel">
+    <h2 class="panel__title">
+      ドラフト
+      <span class="panel__count"><%= @drafts.size %> 件</span>
+    </h2>
+
+    <%= button_to "AIで投稿案を生成（#{DraftGenerator.backend_name}）", topic_drafts_path(@topic),
+          class: "btn" %>
+
+    <% if @drafts.any? %>
+      <ul class="cards" style="margin-top:16px;">
+        <% @drafts.each_with_index do |draft, i| %>
+          <li class="card">
+            <div class="card__lead">
+              <span class="badge">案 <%= i + 1 %></span>
+              <span class="card__date"><%= draft.body.length %> 字</span>
+            </div>
+            <div class="draft__body"><%= draft.body %></div>
+            <% if draft.hashtags.present? %>
+              <p class="draft__hashtags"><%= draft.hashtags %></p>
+            <% end %>
+            <div class="draft__actions">
+              <button type="button" class="btn btn--small js-copy"
+                      data-copy-text="<%= [draft.body, draft.hashtags].compact_blank.join("\n\n") %>">
+                コピー
+              </button>
+              <%= link_to "Xで投稿画面を開く ↗", draft.x_intent_url,
+                    target: "_blank", rel: "noopener", class: "btn btn--small btn--x" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+
+      <script>
+        // コピー用の軽量スクリプト（JSパイプライン未導入のためインラインで実装）
+        document.addEventListener("click", function (e) {
+          var btn = e.target.closest(".js-copy");
+          if (!btn) return;
+          var text = btn.getAttribute("data-copy-text") || "";
+          navigator.clipboard.writeText(text).then(function () {
+            var original = btn.textContent;
+            btn.textContent = "コピーしました";
+            setTimeout(function () { btn.textContent = original; }, 1500);
+          });
+        });
+      </script>
+    <% else %>
+      <p class="empty" style="margin-top:16px;">まだドラフトがありません。上のボタンで生成してください。</p>
+    <% end %>
+  </section>
+</section>
