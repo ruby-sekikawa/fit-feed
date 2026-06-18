@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_18_052042) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_18_053805) do
+  create_table "drafts", force: :cascade do |t|
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.string "hashtags"
+    t.boolean "selected", default: false, null: false
+    t.integer "topic_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["topic_id"], name: "index_drafts_on_topic_id"
+  end
+
   create_table "news_items", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "dedupe_key", null: false
@@ -49,5 +59,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_18_052042) do
     t.index ["name"], name: "index_seasonal_events_on_name", unique: true
   end
 
+  create_table "topics", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "source_id"
+    t.string "source_type", default: "manual", null: false
+    t.string "status", default: "candidate", null: false
+    t.string "tags"
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_type", "source_id"], name: "index_topics_on_source_type_and_source_id", unique: true, where: "source_id IS NOT NULL"
+    t.index ["status"], name: "index_topics_on_status"
+  end
+
+  add_foreign_key "drafts", "topics"
   add_foreign_key "news_items", "news_sources"
 end
