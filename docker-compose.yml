@@ -17,6 +17,9 @@ services:
     environment:
       RAILS_ENV: development
       SOLID_QUEUE_IN_PUMA: "true"
+      # .env に書けば AIドラフトが Claude API を使う（未設定ならダミー生成）。
+      # compose は同ディレクトリの .env を自動で変数展開に使う。
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     stdin_open: true
     tty: true
 

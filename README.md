@@ -37,6 +37,32 @@
 2. ニュース収集
 3. AIドラフト生成
 
+## 開発環境（Docker）
+
+Ruby 3.4 / Rails 8.1 / SQLite / Solid Queue。開発はコンテナ内で行う。
+
+```sh
+docker compose up        # http://localhost:3100 で起動（ホストの3000は別アプリ使用中のため3100）
+docker compose exec web bin/rails db:prepare   # 初回のDB作成（エントリポイントでも自動実行）
+docker compose exec web bin/rails db:seed      # docs/*.yml から季節イベント・ニュースソースを投入
+docker compose exec web bin/rails test         # テスト
+```
+
+- ニュース取得は毎朝7時に自動実行（Solid Queue recurring）。手動実行は
+  `docker compose exec web bin/rails runner 'FetchAllNewsJob.perform_now'`。
+- Gemを追加・`bundle install` した後は `docker compose restart web` でロードし直すこと。
+
+## AIドラフト生成（Claude API）
+
+`ANTHROPIC_API_KEY` があれば Claude API、無ければダミー生成器が自動で使われる
+（キー無しでも全機能が動作する）。キーを使う場合:
+
+```sh
+# .env を作成（.env* は .gitignore 済み）。docker compose が自動で読み込む。
+echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env
+docker compose up   # 以降、ドラフト生成が Claude API を使う
+```
+
 ## ドキュメント
 
 - [docs/data-model.md](docs/data-model.md) — データモデル設計
