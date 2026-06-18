@@ -21,3 +21,23 @@ if seasonal_events_path.exist?
 else
   warn "seeds: #{seasonal_events_path} が見つかりません。スキップします。"
 end
+
+# ニュース収集元フィード。docs/news-sources.yml を正本に feed_url をキーで upsert。
+news_sources_path = Rails.root.join("docs", "news-sources.yml")
+
+if news_sources_path.exist?
+  sources = YAML.safe_load_file(news_sources_path) || []
+
+  sources.each do |attrs|
+    source = NewsSource.find_or_initialize_by(feed_url: attrs.fetch("feed_url"))
+    source.update!(
+      name: attrs.fetch("name"),
+      category: attrs["category"],
+      active: attrs.fetch("active", true)
+    )
+  end
+
+  puts "Seeded NewsSource: #{NewsSource.count} 件"
+else
+  warn "seeds: #{news_sources_path} が見つかりません。スキップします。"
+end

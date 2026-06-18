@@ -1,0 +1,26 @@
+# ニュース収集元フィードのシードデータ案。
+# 担当者と一緒に「要る/要らない」を編集する前提のたたき台。
+# feed_url をキーに upsert する（重複登録されない）。
+#
+# Google News RSS の検索フィード形式:
+#   https://news.google.com/rss/search?q=<キーワード>&hl=ja&gl=JP&ceid=JP:ja
+
+- name: "Google News: フィットネス"
+  feed_url: "https://news.google.com/rss/search?q=%E3%83%95%E3%82%A3%E3%83%83%E3%83%88%E3%83%8D%E3%82%B9&hl=ja&gl=JP&ceid=JP:ja"
+  category: 業界ニュース
+  active: true
+
+- name: "Google News: ダイエット"
+  feed_url: "https://news.google.com/rss/search?q=%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88&hl=ja&gl=JP&ceid=JP:ja"
+  category: 業界ニュース
+  active: true
+
+- name: "Google News: 筋トレ・トレーニング"
+  feed_url: "https://news.google.com/rss/search?q=%E7%AD%8B%E3%83%88%E3%83%AC%20OR%20%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja"
+  category: 業界ニュース
+  active: true
+
+- name: "Google News: 健康・ウェルネス"
+  feed_url: "https://news.google.com/rss/search?q=%E5%81%A5%E5%BA%B7%20OR%20%E3%82%A6%E3%82%A7%E3%83%AB%E3%83%8D%E3%82%B9&hl=ja&gl=JP&ceid=JP:ja"
+  category: 専門メディア
+  active: true

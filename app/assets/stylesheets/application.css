@@ -87,4 +87,10 @@ body {
   padding: 1px 8px;
 }
 
+.card__link { color: var(--accent); text-decoration: none; }
+.card__link:hover { text-decoration: underline; }
+.card__source { margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; }
+
+.panel + .panel { margin-top: 20px; }
+
 .empty { color: var(--muted); margin: 0; }

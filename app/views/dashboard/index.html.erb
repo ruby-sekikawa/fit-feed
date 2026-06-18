@@ -37,4 +37,34 @@
       <p class="empty">今のところ、リードタイム圏内の季節ネタはありません。</p>
     <% end %>
   </section>
+
+  <section class="panel">
+    <h2 class="panel__title">
+      今日のニュース候補
+      <span class="panel__count"><%= @recent_news.size %> 件</span>
+    </h2>
+
+    <% if @recent_news.any? %>
+      <ul class="cards">
+        <% @recent_news.each do |item| %>
+          <li class="card">
+            <div class="card__lead">
+              <% if item.news_source.category.present? %>
+                <span class="tag"><%= item.news_source.category %></span>
+              <% end %>
+              <% if item.published_at %>
+                <span class="card__date"><%= l(item.published_at.to_date, format: :long) %></span>
+              <% end %>
+            </div>
+            <h3 class="card__name">
+              <%= link_to item.title, item.url, target: "_blank", rel: "noopener", class: "card__link" %>
+            </h3>
+            <p class="card__source"><%= item.news_source.name %></p>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="empty">まだニュースを取得していません。毎朝7時に自動取得します。</p>
+    <% end %>
+  </section>
 </section>
